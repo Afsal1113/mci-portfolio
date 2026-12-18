@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afsal — Graphic Designer | MCI Creating Company</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0a',
+            surface: '#121212',
+            card: '#161618',
+            accent: '#a855f7',
+            accentSoft: '#c084fc',
+            limeAccent: '#d9f99d',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Subtle editorial noise overlay */
+    .noise-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a855f7;
+    }
+    /* Smooth card image zoom */
+    .work-card:hover .work-visual {
+      transform: scale(1.04);
+    }
+    /* Print styling for CV section */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable, #cv-printable * {
+        visibility: visible;
+      }
+      #cv-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 24px !important;
+      }
+      #cv-printable .print-dark-text {
+        color: #111111 !important;
+      }
+      #cv-printable .print-muted-text {
+        color: #444444 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-accent/30 selection:text-white">
+
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl no-print">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <!-- MCI Brand Mark -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 font-display text-lg font-bold tracking-tighter text-white transition group-hover:border-accent/60 group-hover:bg-accent/10">
+          MCI
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display text-sm font-bold tracking-widest text-white">MCI</span>
+          <span class="block text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">Creating Company</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
+        <a href="#work" class="transition hover:text-white">Work</a>
+        <a href="#about" class="transition hover:text-white">About</a>
+        <a href="#services" class="transition hover:text-white">Services</a>
+        <a href="#cv" class="transition hover:text-white">CV / Resume</a>
+        <a href="#contact" class="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-white transition hover:border-accent hover:bg-accent hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white md:hidden">
+        <svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-surface/95 px-6 py-5 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col gap-4 text-base font-medium text-zinc-300">
+        <a href="#work" class="mobile-link py-1 transition hover:text-white">Work</a>
+        <a href="#about" class="mobile-link py-1 transition hover:text-white">About</a>
+        <a href="#services" class="mobile-link py-1 transition hover:text-white">Services</a>
+        <a href="#cv" class="mobile-link py-1 transition hover:text-white">CV / Resume</a>
+        <a href="#contact" class="mobile-link mt-2 inline-flex justify-center rounded-xl bg-accent px-5 py-3 text-center text-sm font-semibold text-white">Contact / WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28 noise-bg no-print">
+    <!-- Ambient Glow -->
+    <div class="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-accent/15 blur-[130px]"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-zinc-700/15 blur-[110px]"></div>
+
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="max-w-4xl">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium tracking-wide text-zinc-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Available for Freelance &amp; Studio Roles • Palakkad, Kerala
+        </div>
+
+        <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Afsal — Graphic Designer <span class="text-zinc-500">|</span> <span class="bg-gradient-to-r from-white via-zinc-200 to-accentSoft bg-clip-text text-transparent">MCI</span>
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Crafting high-impact visuals manually with <span class="text-zinc-200 font-medium">Adobe Photoshop &amp; Illustrator</span>. 3 years of experience turning ideas into striking designs. Based in Palakkad.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#work" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-obsidian transition hover:bg-zinc-200">
+            View Portfolio
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="#cv" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10">
+            Download CV / Contact
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-14 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
+          <div>
+            <p class="font-display text-2xl font-bold text-white sm:text-3xl">3+</p>
+            <p class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Years Experience</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-white sm:text-3xl">20</p>
+            <p class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Featured Works</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-white sm:text-3xl">100%</p>
+            <p class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Manual Craft</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-white sm:text-3xl">Ps / Ai</p>
+            <p class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Core Software</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PHILOSOPHY / MANUAL CRAFT BADGE ==================== -->
+  <section class="border-y border-white/10 bg-surface/60 py-6 no-print">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accentSoft">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-display text-sm font-semibold uppercase tracking-wider text-white">100% Manual Craftsmanship</p>
+          <p class="text-xs text-zinc-400 sm:text-sm">Precision editing, photo manipulation, and custom compositions built in Photoshop &amp; Illustrator. <span class="text-zinc-200 font-medium">No AI Shortcuts.</span></p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-2 text-xs font-medium text-zinc-400">
+        <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-200">Adobe Photoshop</span>
+        <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-200">Adobe Illustrator</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTFOLIO GALLERY ==================== -->
+  <section id="work" class="py-20 sm:py-28 no-print">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <!-- Section Heading -->
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accentSoft">Selected Archive</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Featured Portfolio</h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-zinc-400">
+          20 handcrafted graphic design projects spanning festive creatives, photo manipulation, product ads, automotive posters, and typography.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="filter-tabs" class="mt-10 flex flex-wrap gap-2">
+        <button data-filter="All" class="filter-btn active rounded-full border border-white bg-white px-5 py-2 text-xs font-semibold text-obsidian transition">All (20)</button>
+        <button data-filter="Festive & Greetings" class="filter-btn rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white">Festive &amp; Greetings</button>
+        <button data-filter="Concept & Manipulation" class="filter-btn rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white">Concept &amp; Manipulation</button>
+        <button data-filter="Product Ads & Mockups" class="filter-btn rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white">Product Ads &amp; Mockups</button>
+        <button data-filter="Automotive & Travel" class="filter-btn rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white">Automotive &amp; Travel</button>
+        <button data-filter="Typography & Abstract" class="filter-btn rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white">Typography &amp; Abstract</button>
+      </div>
+
+      <!-- Portfolio Grid (Populated via JS) -->
+      <!-- NOTE FOR AFSAL: In the JavaScript `projects` array below, simply replace `image: ""` with your real image path like `image: "581.jpg"` to display your actual artwork files! -->
+      <div id="portfolio-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <!-- Cards rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT & SERVICES ==================== -->
+  <section id="about" class="border-t border-white/10 bg-surface/40 py-20 sm:py-28 no-print">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="grid grid-cols-1 gap-14 lg:grid-cols-12">
+        <!-- About Column -->
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accentSoft">About The Designer</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Visual precision built by hand.</h2>
+          <p class="mt-6 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            I am <span class="text-white font-medium">Afsal</span>, the creative mind behind <span class="text-white font-medium">MCI (Creating Company)</span>, based in Malampuzha, Palakkad, Kerala. With 3 years of hands-on experience in graphic design, I focus on building bold, clean, and emotionally resonant visuals strictly through manual craftsmanship in Adobe Photoshop and Adobe Illustrator.
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Every layer, mask, shadow, and typographic detail is deliberately composed—without relying on automated AI shortcuts. My focus is delivering practical, high-impact visual communication tailored for brands, campaigns, and social media.
+          </p>
+          <div class="mt-8 rounded-2xl border border-white/10 bg-card p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Honest Scope Note</p>
+            <p class="mt-2 text-sm text-zinc-300">
+              My core expertise lies in poster design, photo manipulation, product ads, and mockups. <span class="text-zinc-400">Custom logo design is not my primary focus</span>—so you get my sharpest, most reliable craft where I excel most.
+            </p>
+          </div>
+        </div>
+
+        <!-- Services Column -->
+        <div id="services" class="lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accentSoft">Core Capabilities</p>
+          <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Design Services</h3>
+
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/40">
+              <span class="font-display text-xs font-semibold text-accentSoft">01</span>
+              <h4 class="mt-2 font-display text-lg font-semibold text-white">Promotional Posters</h4>
+              <p class="mt-1.5 text-sm text-zinc-400">Event, movie-concept, automotive, and brand campaign posters built for strong visual punch.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/40">
+              <span class="font-display text-xs font-semibold text-accentSoft">02</span>
+              <h4 class="mt-2 font-display text-lg font-semibold text-white">Social Media Creatives</h4>
+              <p class="mt-1.5 text-sm text-zinc-400">Festive greetings, awareness posts, and high-engagement visual content tailored for feeds.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/40">
+              <span class="font-display text-xs font-semibold text-accentSoft">03</span>
+              <h4 class="mt-2 font-display text-lg font-semibold text-white">Photo Manipulation</h4>
+              <p class="mt-1.5 text-sm text-zinc-400">Seamless compositing, color grading, lighting matches, and fantasy/sci-fi visual storytelling.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/40">
+              <span class="font-display text-xs font-semibold text-accentSoft">04</span>
+              <h4 class="mt-2 font-display text-lg font-semibold text-white">Product Ads</h4>
+              <p class="mt-1.5 text-sm text-zinc-400">Clean podium displays, commercial lighting, and sharp ad creatives that elevate products.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/40">
+              <span class="font-display text-xs font-semibold text-accentSoft">05</span>
+              <h4 class="mt-2 font-display text-lg font-semibold text-white">T-Shirt Mockups</h4>
+              <p class="mt-1.5 text-sm text-zinc-400">Realistic apparel and merchandise presentations ready for e-commerce and streetwear drops.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/40">
+              <span class="font-display text-xs font-semibold text-accentSoft">06</span>
+              <h4 class="mt-2 font-display text-lg font-semibold text-white">Wedding Albums &amp; Business Cards</h4>
+              <p class="mt-1.5 text-sm text-zinc-400">Thoughtfully laid-out print designs with balanced typography and clean print-ready finishing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CV / RESUME SECTION ==================== -->
+  <section id="cv" class="border-t border-white/10 py-20 sm:py-28">
+    <div class="mx-auto max-w-5xl px-5 sm:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end no-print">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accentSoft">Curriculum Vitae</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">CV / Resume Preview</h2>
+        </div>
+        <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-500">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Print / Save CV as PDF
+        </button>
+      </div>
+
+      <!-- Printable CV Card -->
+      <div id="cv-printable" class="rounded-3xl border border-white/15 bg-card p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="font-display text-3xl font-bold text-white print-dark-text">Afsal</h3>
+            <p class="mt-1 text-sm font-medium text-accentSoft print-muted-text">Graphic Designer • MCI (Creating Company)</p>
+            <p class="mt-1 text-xs text-zinc-400 print-muted-text">Malampuzha, Palakkad, Kerala, India</p>
+          </div>
+          <div class="text-sm text-zinc-300 space-y-1 sm:text-right print-muted-text">
+            <!-- Edit your Phone and Email here -->
+            <p><span class="text-zinc-500">Phone:</span> +918075212005</p>
+            <p><span class="text-zinc-500">Email:</span> afsalmci35@gmail.com</p>
+            <p><span class="text-zinc-500">Instagram:</span> @AFSAL_MCI</p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div class="md:col-span-2 space-y-6">
+            <div>
+              <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 print-muted-text">Professional Summary</h4>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-300 print-dark-text">
+                Dedicated Graphic Designer with 3 years of practical experience specializing in manual visual composition, photo manipulation, promotional posters, and product ad creatives. Founder of MCI (Creating Company), delivering clean, high-impact designs built strictly in Adobe Photoshop and Adobe Illustrator with zero AI shortcuts.
+              </p>
+            </div>
+            <div>
+              <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 print-muted-text">Experience</h4>
+              <div class="mt-2">
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold text-white print-dark-text">Graphic Designer — MCI (Creating Company)</p>
+                  <span class="text-xs text-zinc-400 print-muted-text">3 Years</span>
+                </div>
+                <p class="mt-1 text-sm text-zinc-400 print-muted-text">
+                  Designed 20+ portfolio-grade promotional posters, festive greetings, photo manipulations, product ads, T-shirt mockups, wedding album layouts, and business cards for local and digital clients.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 print-muted-text">Core Tools</h4>
+              <ul class="mt-2 space-y-1.5 text-sm text-zinc-300 print-dark-text">
+                <li>• Adobe Photoshop</li>
+                <li>• Adobe Illustrator</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 print-muted-text">Specialties</h4>
+              <ul class="mt-2 space-y-1.5 text-sm text-zinc-300 print-dark-text">
+                <li>• Photo Manipulation</li>
+                <li>• Promotional Posters</li>
+                <li>• Product Ads &amp; Mockups</li>
+                <li>• Social Media Creatives</li>
+                <li>• Wedding Albums &amp; Cards</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="border-t border-white/10 bg-surface/50 py-20 sm:py-24 no-print">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="rounded-3xl border border-white/10 bg-card p-8 sm:p-12">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accentSoft">Start a Project</p>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Let’s create something bold together.</h2>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
+              Looking for a dedicated graphic designer for posters, social media campaigns, product ads, or creative manipulations? Reach out directly via WhatsApp, phone, or email.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <!-- Replace 91 with your real WhatsApp number -->
+              <a href="https://wa.me/918075212005?text=Hi%20Afsal%2C%20I%20saw%20your%20MCI%20portfolio%20and%20would%20like%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-obsidian transition hover:bg-emerald-400">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                </svg>
+                Chat on WhatsApp
+              </a>
+              <a href="mailto:your.afsalmci35@gmail.com" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10">
+                Email Afsal
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-surface p-5">
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Phone</p>
+              <p class="mt-1.5 text-sm font-medium text-white">+918075212005</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-surface p-5">
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Email</p>
+              <p class="mt-1.5 text-sm font-medium text-white break-all">afsalmci35@gmail.com</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-surface p-5">
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Location</p>
+              <p class="mt-1.5 text-sm font-medium text-white">Malampuzha, Palakkad, Kerala</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-surface p-5">
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Instagram</p>
+              <a href="https://www.Instagram.com/afsal_mci/" target="_blank" rel="noopener noreferrer" class="mt-1.5 block text-sm font-medium text-accentSoft hover:underline">@AFSAL_MCI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-zinc-500 no-print">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 sm:flex-row sm:px-8">
+      <p>© 2026 <span class="text-zinc-300 font-medium">MCI — Creating Company</span>. All rights reserved.</p>
+      <p>Designed for Afsal • 100% Manual Graphic Design (Ps &amp; Ai)</p>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md no-print">
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-white/15 bg-card shadow-2xl">
+      <!-- Close Button -->
+      <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:bg-white hover:text-black">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Visual Preview Area -->
+      <div id="modal-visual" class="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-zinc-900">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Details Area -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-category" class="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accentSoft"></span>
+          <span id="modal-tools" class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-zinc-300"></span>
+        </div>
+        <h3 id="modal-title" class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl"></h3>
+        <p id="modal-note" class="mt-3 text-sm leading-relaxed text-zinc-400">
+          Crafted 100% manually using Adobe Photoshop &amp; Adobe Illustrator—no AI shortcuts. Careful attention to composition, lighting, masking, and typography.
+        </p>
+        <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-zinc-500">
+          <span id="modal-file-ref">File Reference</span>
+          <span class="font-display font-semibold tracking-wider text-zinc-300">MCI • CREATING COMPANY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * ALL 20 OF AFSAL'S DESIGNS
+     * ---------------------------------------------------------
+     * HOW TO ADD YOUR REAL IMAGES:
+     * Place your 581.jpg - 562.jpg files in the same folder as this HTML file,
+     * and update each `image: ""` field below (e.g., `image: "581.jpg"`).
+     */
+    const projects = [
+      // Festive & Greetings
+      {
+        id: 1,
+        file: "jpg",
+        image: "IMAGES/MCI  (7).jpg",
+        title: "Vishu Wishes / Festive Greeting Creative",
+        category: "Festive & Greetings",
+        tools: "Adobe Photoshop",
+        gradient: "from-amber-500/30 via-emerald-700/30 to-zinc-900",
+        accent: "#fbbf24"
+      },
+      {
+        id: 2,
+        file: "JPG",
+        image: "IMAGES/MCI  (13).jpg",
+        title: "Independence Day Greeting Creative (August 15)",
+        category: "Festive & Greetings",
+        tools: "Adobe Photoshop",
+        gradient: "from-orange-500/30 via-emerald-600/30 to-zinc-900",
+        accent: "#34d399"
+      },
+      {
+        id: 3,
+        file: "jpg",
+        image: "IMAGES/MCI  (8).jpg",
+        title: "Eid Wishes — Festive Greeting Creative",
+        category: "Festive & Greetings",
+        tools: "Adobe Photoshop",
+        gradient: "from-teal-600/30 via-amber-500/20 to-zinc-900",
+        accent: "#f59e0b"
+      },
+      {
+        id: 4,
+        file: "jpg",
+        image: "IMAGES/MCI  (12).jpg",
+        title: "Happy New Year 2026 — Greeting Creative",
+        category: "Festive & Greetings",
+        tools: "Adobe Photoshop / Illustrator",
+        gradient: "from-blue-500/30 via-amber-400/20 to-zinc-900",
+        accent: "#93c5fd"
+      },
+      // Concept & Manipulation
+      {
+        id: 5,
+        file: "jpg",
+        image: "IMAGES/MCI  (18).jpg",
+        title: "Save The Trees — Environmental Awareness Poster",
+        category: "Concept & Manipulation",
+        tools: "Adobe Photoshop",
+        gradient: "from-emerald-500/30 via-zinc-700/40 to-zinc-900",
+        accent: "#4ade80"
+      },
+      {
+        id: 6,
+        file: "jpg",
+        image: "IMAGES/MCI  (6).jpg",
+        title: "Time Travel — Sci-Fi Concept Poster",
+        category: "Concept & Manipulation",
+        tools: "Adobe Photoshop",
+        gradient: "from-cyan-500/30 via-blue-700/30 to-zinc-950",
+        accent: "#22d3ee"
+      },
+      {
+        id: 7,
+        file: "jpg",
+        image: "IMAGES/MCI  (5).jpg",
+        title: "Fantasy Nature & Wildlife Manipulation",
+        category: "Concept & Manipulation",
+        tools: "Adobe Photoshop",
+        gradient: "from-slate-400/25 via-cyan-800/30 to-zinc-950",
+        accent: "#cbd5e1"
+      },
+      {
+        id: 8,
+        file: "jpg",
+        image: "IMAGES/MCI  (14).jpg",
+        title: "Akiko — Character / Fantasy Concept Art",
+        category: "Concept & Manipulation",
+        tools: "Adobe Photoshop",
+        gradient: "from-blue-500/30 via-rose-500/25 to-zinc-950",
+        accent: "#60a5fa"
+      },
+      {
+        id: 9,
+        file: "jpg",
+        image: "IMAGES/MCI  (11).jpg",
+        title: "KANG (ശക്തൻ) — Character & Action Manipulation",
+        category: "Concept & Manipulation",
+        tools: "Adobe Photoshop",
+        gradient: "from-pink-600/30 via-purple-700/30 to-zinc-950",
+        accent: "#f472b6"
+      },
+      // Product Ads & Mockups
+      {
+        id: 10,
+        file: "jpg",
+        image: "IMAGES/MCI  (15).jpg",
+        title: "Black Sport Bottle — Product Ad / Mockup",
+        category: "Product Ads & Mockups",
+        tools: "Adobe Photoshop",
+        gradient: "from-zinc-500/30 via-zinc-800/50 to-black",
+        accent: "#e4e4e7"
+      },
+      {
+        id: 11,
+        file: "jpg",
+        image: "IMAGES/MCI  (2).jpg",
+        title: "Apparel / T-Shirt Mockup Showcase",
+        category: "Product Ads & Mockups",
+        tools: "Adobe Photoshop",
+        gradient: "from-purple-500/35 via-indigo-700/30 to-zinc-950",
+        accent: "#c084fc"
+      },
+      {
+        id: 12,
+        file: "jpg",
+        image: "IMAGES/MCI  (17).jpg",
+        title: "Earphones / Audio Product Ad Creative",
+        category: "Product Ads & Mockups",
+        tools: "Adobe Photoshop",
+        gradient: "from-zinc-400/25 via-zinc-700/40 to-zinc-950",
+        accent: "#f4f4f5"
+      },
+      {
+        id: 13,
+        file: "jpg",
+        image: "IMAGES/MCI  (9).jpg",
+        title: "Banana — Product / Podium Display Creative",
+        category: "Product Ads & Mockups",
+        tools: "Adobe Photoshop",
+        gradient: "from-yellow-500/30 via-amber-700/25 to-zinc-950",
+        accent: "#fde047"
+      },
+      // Automotive & Travel
+      {
+        id: 14,
+        file: "jpg",
+        image: "IMAGES/MCI  (19).jpg",
+        title: "Dodge Challenger — Automotive Poster",
+        category: "Automotive & Travel",
+        tools: "Adobe Photoshop",
+        gradient: "from-zinc-300/20 via-stone-700/30 to-zinc-950",
+        accent: "#e5e5e5"
+      },
+      {
+        id: 15,
+        file: "jpg",
+        image: "IMAGES/MCI  (3).jpg",
+        title: "Dodge Challenger — Stylized Automotive Poster",
+        category: "Automotive & Travel",
+        tools: "Adobe Photoshop / Illustrator",
+        gradient: "from-purple-600/35 via-fuchsia-800/25 to-zinc-950",
+        accent: "#d8b4fe"
+      },
+      {
+        id: 16,
+        file: "jpg",
+        image: "IMAGES/MCI  (16).jpg",
+        title: "Nelliyampathy — Travel / Landscape Poster",
+        category: "Automotive & Travel",
+        tools: "Adobe Photoshop",
+        gradient: "from-sky-500/30 via-emerald-600/30 to-zinc-950",
+        accent: "#38bdf8"
+      },
+      {
+        id: 17,
+        file: "jpg",
+        image: "IMAGES/MCI  (1).jpg",
+        title: "Hummingbird — Wildlife & Typography Poster",
+        category: "Concept & Manipulation",
+        tools: "Adobe Photoshop / Illustrator",
+        gradient: "from-cyan-500/30 via-teal-700/30 to-zinc-950",
+        accent: "#2dd4bf"
+      },
+      // Typography & Abstract
+      {
+        id: 18,
+        file: "jpg",
+        image: "IMAGES/MCI  (4).jpg",
+        title: "3D Blur Typography & Abstract Render",
+        category: "Typography & Abstract",
+        tools: "Adobe Photoshop",
+        gradient: "from-zinc-400/25 via-neutral-700/40 to-zinc-950",
+        accent: "#d4d4d8"
+      },
+      {
+        id: 19,
+        file: "jpg",
+        image: "IMAGES/MCI  (20).jpg",
+        title: "Shadow Balls — 3D Sphere / Abstract Composition",
+        category: "Typography & Abstract",
+        tools: "Adobe Photoshop",
+        gradient: "from-violet-600/35 via-purple-900/30 to-zinc-950",
+        accent: "#a78bfa"
+      },
+      {
+        id: 20,
+        file: "jpg",
+        image: "IMAGES/MCI  (10).jpg",
+        title: "Minimalist Sphere & Script Visual",
+        category: "Typography & Abstract",
+        tools: "Adobe Photoshop / Illustrator",
+        gradient: "from-indigo-500/35 via-violet-700/25 to-zinc-950",
+        accent: "#818cf8"
+      }
+    ];
+
+    const gridEl = document.getElementById("portfolio-grid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("lightbox-modal");
+    const modalClose = document.getElementById("modal-close");
+    const modalVisual = document.getElementById("modal-visual");
+    const modalCategory = document.getElementById("modal-category");
+    const modalTools = document.getElementById("modal-tools");
+    const modalTitle = document.getElementById("modal-title");
+    const modalFileRef = document.getElementById("modal-file-ref");
+
+    function renderPortfolio(filter = "All") {
+      const items = filter === "All"
+        ? projects
+        : projects.filter(p => p.category === filter);
+
+      gridEl.innerHTML = items.map(item => `
+        <article
+          class="work-card group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-card transition duration-300 hover:border-accent/50 hover:-translate-y-1"
+          onclick="openModal(${item.id})"
+        >
+          <div class="relative aspect-[4/4] w-full overflow-hidden bg-zinc-900">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.title}" class="work-visual h-full w-full object-cover transition duration-500" loading="lazy" />`
+              : `<div class="work-visual flex h-full w-full flex-col items-center justify-center bg-gradient-to-br ${item.gradient} p-6 text-center transition duration-500">
+                  <span class="mb-3 rounded-full border border-white/15 bg-black/30 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-200">${item.file}</span>
+                  <p class="font-display text-sm font-bold leading-snug text-white">${item.title}</p>
+                  <span class="mt-3 text-[11px] text-zinc-400">Replace with ${item.file}</span>
+                </div>`
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100 flex items-end justify-between p-4">
+              <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">View Details</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">${item.category}</p>
+            <h3 class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white group-hover:text-accentSoft transition">${item.title}</h3>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Filter Tab Logic
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => {
+          b.classList.remove("active", "border-white", "bg-white", "text-obsidian", "font-semibold");
+          b.classList.add("border-white/10", "bg-white/5", "text-zinc-300", "font-medium");
+        });
+        btn.classList.add("active", "border-white", "bg-white", "text-obsidian", "font-semibold");
+        btn.classList.remove("border-white/10", "bg-white/5", "text-zinc-300", "font-medium");
+
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Modal Logic
+    function openModal(id) {
+      const item = projects.find(p => p.id === id);
+      if (!item) return;
+
+      modalCategory.textContent = item.category;
+      modalTools.textContent = item.tools;
+      modalTitle.textContent = item.title;
+      modalFileRef.textContent = `Artwork File: ${item.file} • Manual Design`;
+
+      if (item.image) {
+        modalVisual.innerHTML = `<img src="${item.image}" alt="${item.title}" class="h-full w-full object-contain bg-black" />`;
+      } else {
+        modalVisual.innerHTML = `
+          <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br ${item.gradient} p-8 text-center">
+            <div class="mb-4 rounded-full border border-white/20 bg-black/40 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white">MCI • ${item.file}</div>
+            <p class="max-w-md font-display text-2xl font-bold text-white sm:text-3xl">${item.title}</p>
+            <p class="mt-3 text-xs text-zinc-300">Add "${item.file}" in the same folder and set image: "${item.file}" in the script to show the real artwork here.</p>
+          </div>
+        `;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Mobile Menu Logic
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIconOpen = document.getElementById("menu-icon-open");
+    const menuIconClose = document.getElementById("menu-icon-close");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", !isHidden);
+      menuIconOpen.classList.toggle("hidden", isHidden);
+      menuIconClose.classList.toggle("hidden", !isHidden);
+    });
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuIconOpen.classList.remove("hidden");
+        menuIconClose.classList.add("hidden");
+      });
+    });
+
+    // Initial Render
+    renderPortfolio("All");
+  </script>
+</body>
+</html>
